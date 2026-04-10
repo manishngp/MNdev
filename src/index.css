@@ -1,0 +1,193 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Custom scrollbar ── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #060D13; }
+::-webkit-scrollbar-thumb { background: #00C9A7; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #00e5c0; }
+
+/* ── Custom cursor ── */
+* { cursor: none !important; }
+
+/* ── Base resets ── */
+@layer base {
+  html { scroll-behavior: smooth; }
+
+  body {
+    @apply bg-dark-900 text-white font-body antialiased;
+    background-image:
+      radial-gradient(at 40% 10%, hsla(174,100%,40%,0.06) 0px, transparent 60%),
+      radial-gradient(at 80% 80%, hsla(355,100%,65%,0.04) 0px, transparent 50%);
+  }
+
+  .dark body { @apply bg-dark-900; }
+  .light body { @apply bg-gray-50 text-gray-900; }
+}
+
+/* ── Utility classes ── */
+@layer utilities {
+  .glass {
+    @apply bg-white/[0.03] backdrop-blur-xl border border-white/[0.08];
+  }
+
+  .glass-card {
+    @apply bg-white/[0.04] backdrop-blur-2xl border border-white/[0.10] rounded-2xl;
+  }
+
+  .light .glass-card {
+    @apply bg-white/80 border-gray-200/60;
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-brand-300 via-brand-500 to-brand-400;
+  }
+
+  .text-gradient-warm {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-coral-400 to-coral-500;
+  }
+
+  .glow-border {
+    box-shadow: 0 0 0 1px rgba(0,201,167,0.4), 0 0 20px rgba(0,201,167,0.15);
+  }
+
+  .section-padding { @apply py-24 px-4 sm:px-8 lg:px-16 xl:px-24; }
+
+  .btn-primary {
+    @apply relative inline-flex items-center gap-2 px-7 py-3.5 bg-brand-500 hover:bg-brand-400
+           text-dark-900 font-semibold rounded-xl font-display tracking-wide
+           transition-all duration-300 shadow-glow-teal hover:shadow-[0_0_40px_rgba(0,201,167,0.7)]
+           hover:-translate-y-0.5 active:translate-y-0;
+  }
+
+  .btn-outline {
+    @apply relative inline-flex items-center gap-2 px-7 py-3.5 border border-brand-500/60
+           text-brand-400 hover:bg-brand-500/10 font-semibold rounded-xl font-display tracking-wide
+           transition-all duration-300 hover:border-brand-400 hover:-translate-y-0.5;
+  }
+
+  .section-label {
+    @apply inline-flex items-center gap-2 px-4 py-1.5 rounded-full
+           border border-brand-500/30 bg-brand-500/10 text-brand-400
+           text-sm font-mono font-medium tracking-widest uppercase mb-6;
+  }
+}
+
+/* ── Animated gradient background ── */
+.animated-gradient {
+  background: linear-gradient(-45deg, #03080C, #060D13, #0A1520, #0F1F2E);
+  background-size: 400% 400%;
+  animation: gradientShift 12s ease infinite;
+}
+
+@keyframes gradientShift {
+  0%   { background-position: 0%   50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0%   50%; }
+}
+
+/* ── Noise texture overlay ── */
+.noise::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.4;
+}
+
+/* ── Glowing grid lines ── */
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(0,201,167,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,201,167,0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+/* ── Custom cursor styles ── */
+#custom-cursor {
+  position: fixed;
+  width: 10px;
+  height: 10px;
+  background: #00C9A7;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: transform 0.1s ease, opacity 0.2s;
+  mix-blend-mode: screen;
+}
+
+#cursor-follower {
+  position: fixed;
+  width: 36px;
+  height: 36px;
+  border: 1.5px solid rgba(0,201,167,0.5);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%, -50%);
+  transition: transform 0.15s ease, width 0.3s, height 0.3s, opacity 0.3s;
+}
+
+/* ── Shimmer effect on cards ── */
+.shimmer-card {
+  background: linear-gradient(
+    105deg,
+    transparent 40%,
+    rgba(0,201,167,0.05) 50%,
+    transparent 60%
+  );
+  background-size: 200% 100%;
+}
+.shimmer-card:hover { animation: shimmer 1.5s linear; }
+
+/* ── Floating particles ── */
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: particleFloat var(--duration) ease-in-out infinite;
+  animation-delay: var(--delay);
+}
+
+@keyframes particleFloat {
+  0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0.3; }
+  33%       { transform: translateY(-30px) rotate(120deg); opacity: 0.7; }
+  66%       { transform: translateY(-15px) rotate(240deg); opacity: 0.5; }
+}
+
+/* ── Light mode overrides ── */
+.light {
+  --tw-bg-opacity: 1;
+  background-color: #f8fafc;
+}
+
+.light .glass-card {
+  background: rgba(255,255,255,0.8);
+  border-color: rgba(0,0,0,0.08);
+  color: #1a1a2e;
+}
+
+.light .text-gray-300 { color: #4a5568; }
+.light .text-gray-400 { color: #6b7280; }
+
+/* ── Star rating ── */
+.star-filled { color: #fbbf24; }
+
+/* ── Typing cursor ── */
+.typing-cursor {
+  display: inline-block;
+  width: 3px;
+  height: 1.1em;
+  background: #00C9A7;
+  margin-left: 4px;
+  vertical-align: text-bottom;
+  animation: blink 1s step-end infinite;
+}
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
